@@ -7,10 +7,11 @@ import HabitCard from "./HabitCard";
 import HabitFormModal from "./HabitFormModal";
 import DeleteConfirmModal from "./DeleteConfirmModal";
 import TodayView from "./TodayView";
+import HistoryView from "./HistoryView";
 
 const HABITS_KEY = "habits";
 
-type Tab = "today" | "manage";
+type Tab = "today" | "history" | "manage";
 
 type ModalState =
   | { kind: "none" }
@@ -73,9 +74,13 @@ export default function HabitsManager() {
   return (
     <>
       {/* ── Tab content ── */}
-      {tab === "today" ? (
+      {tab === "today" && (
         <TodayView onAddHabit={() => { setTab("manage"); setModal({ kind: "create" }); }} />
-      ) : (
+      )}
+
+      {tab === "history" && <HistoryView />}
+
+      {tab === "manage" && (
         <>
           {/* ── Manage Habits Header ── */}
           <div
@@ -159,12 +164,26 @@ export default function HabitsManager() {
             tab === "today" ? "text-purple-600" : "text-gray-400"
           }`}
         >
-          <span className="text-xl">☀️</span>
+          <span className="text-xl">🌟</span>
           Today
           {tab === "today" && (
             <span className="w-1 h-1 rounded-full bg-purple-500 mt-0.5" />
           )}
         </button>
+
+        <button
+          onClick={() => setTab("history")}
+          className={`flex-1 flex flex-col items-center justify-center py-3 gap-0.5 font-black text-xs transition ${
+            tab === "history" ? "text-purple-600" : "text-gray-400"
+          }`}
+        >
+          <span className="text-xl">📊</span>
+          History
+          {tab === "history" && (
+            <span className="w-1 h-1 rounded-full bg-purple-500 mt-0.5" />
+          )}
+        </button>
+
         <button
           onClick={() => setTab("manage")}
           className={`flex-1 flex flex-col items-center justify-center py-3 gap-0.5 font-black text-xs transition ${
