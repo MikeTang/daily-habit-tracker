@@ -1,1 +1,24 @@
 @import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap');
+
+body {
+  font-family: 'Nunito', sans-serif;
+}
+
+.confetti-bg {
+  background-image:
+    radial-gradient(circle, #f9e04b 2px, transparent 2px),
+    radial-gradient(circle, #c084fc 2px, transparent 2px),
+    radial-gradient(circle, #fb923c 1.5px, transparent 1.5px),
+    radial-gradient(circle, #34d399 1.5px, transparent 1.5px);
+  background-size: 60px 60px, 90px 90px, 40px 40px, 70px 70px;
+  background-position: 0 0, 30px 30px, 15px 45px, 50px 10px;
+}
+
+.card-bounce {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card-bounce:hover {
+  transform: scale(1.02);
+}
